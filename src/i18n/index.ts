@@ -1,0 +1,222 @@
+import type { AchievementId } from '../types/lab';
+import { en } from './en';
+import { tr } from './tr';
+
+export type Locale = 'en' | 'tr';
+
+export interface ChallengeCopy {
+  name: string;
+  shortName: string;
+  tagline: string;
+  description: string;
+  metricLabel: string;
+  unit: string;
+  hardwareNote?: string;
+  accessibilityNote?: string;
+  instructions: string[];
+}
+
+export interface TranslationDictionary {
+  meta: { siteTitle: string; homeTitle: string; statsTitle: string; challengeTitleSuffix: string };
+  nav: {
+    skipToContent: string;
+    home: string;
+    challenges: string;
+    stats: string;
+    brandSeries: string;
+    brandTitle: string;
+    switchToLight: string;
+    switchToDark: string;
+    languageLabel: string;
+    primaryNavLabel: string;
+  };
+  home: {
+    badge: string;
+    heroTitle: string;
+    heroSubtitle: string;
+    heroPrimaryCta: string;
+    heroSecondaryCta: string;
+    heroArtworkAlt: string;
+    heroStatsLabel: string;
+    sessionsDone: string;
+    bestRecorded: string;
+    disciplinesLabel: string;
+    dailyTitle: string;
+    dailyBadge: string;
+    dailyCompleted: string;
+    dailyPending: string;
+    dailyStreak: string;
+    dailyStart: string;
+    dailyReplay: string;
+    overviewTitle: string;
+    personalBestLabel: string;
+    recentLabel: string;
+    noSessionsYet: string;
+    challengesHeading: string;
+    challengesSubheading: string;
+    startChallenge: string;
+    bestPrefix: string;
+    notTestedYet: string;
+    achievementsHeading: string;
+    achievementsUnlockedOf: string;
+    viewAllStats: string;
+    disclaimerTitle: string;
+    disclaimerBody: string;
+  };
+  challenges: {
+    reaction: ChallengeCopy;
+    memory: ChallengeCopy;
+    aim: ChallengeCopy;
+    attention: ChallengeCopy;
+    math: ChallengeCopy;
+    color: ChallengeCopy;
+  };
+  shell: {
+    backHome: string;
+    restart: string;
+    howToPlay: string;
+    startNow: string;
+    personalBest: string;
+    dailyChallengeTag: string;
+    pausedVisibilityTitle: string;
+    pausedVisibilityBody: string;
+    resumeRound: string;
+    restartRound: string;
+    unknownChallengeTitle: string;
+    unknownChallengeBody: string;
+  };
+  games: {
+    reaction: {
+      attemptOf: string;
+      tapToStart: string;
+      waitForGreen: string;
+      clickNow: string;
+      tooEarlyTitle: string;
+      tooEarlySub: string;
+      resultMs: string;
+      nextAttempt: string;
+      clickAnywhere: string;
+      averageSoFar: string;
+      bestSoFar: string;
+    };
+    memory: {
+      level: string;
+      lives: string;
+      tilesToFind: string;
+      memorizePhase: string;
+      recallPhase: string;
+      levelCleared: string;
+      mistakes: string;
+      gridSize: string;
+      tileLabel: string;
+    };
+    aim: {
+      targetsRemaining: string;
+      hits: string;
+      misses: string;
+      avgTargetTime: string;
+      accuracy: string;
+      arenaLabel: string;
+      targetButtonLabel: string;
+      tapTargetHint: string;
+    };
+    attention: {
+      timeLeft: string;
+      score: string;
+      streak: string;
+      gridLabel: string;
+      findOddOne: string;
+      itemLabel: string;
+      accuracy: string;
+    };
+    math: {
+      selectDifficulty: string;
+      easy: string;
+      medium: string;
+      hard: string;
+      easyDesc: string;
+      mediumDesc: string;
+      hardDesc: string;
+      timeLeft: string;
+      score: string;
+      streak: string;
+      answerLabel: string;
+      submit: string;
+      clear: string;
+      backspace: string;
+      negate: string;
+      correctFeedback: string;
+      wrongFeedback: string;
+    };
+    color: {
+      level: string;
+      lives: string;
+      timeLeft: string;
+      deltaLabel: string;
+      findOddTile: string;
+      tileLabel: string;
+      accessibilityBanner: string;
+    };
+  };
+  results: {
+    completeBadge: string;
+    newRecordBanner: string;
+    finalScore: string;
+    primaryMetric: string;
+    averageMetric: string;
+    bestMetric: string;
+    accuracyMetric: string;
+    previousBest: string;
+    firstBenchmark: string;
+    retry: string;
+    nextChallenge: string;
+    viewStats: string;
+    downloadPng: string;
+    shareResult: string;
+    copiedToast: string;
+    downloadedToast: string;
+    shareFailedToast: string;
+    unlockedAchievements: string;
+    cardSubtitle: string;
+    cardFooterBrand: string;
+    cardDateLabel: string;
+  };
+  stats: {
+    title: string;
+    subtitle: string;
+    totalCompleted: string;
+    disciplinesExplored: string;
+    mostPlayed: string;
+    dailyStreak: string;
+    noneYet: string;
+    personalBestsHeading: string;
+    progressionHeading: string;
+    progressionCaption: string;
+    progressionEmpty: string;
+    selectChallengeFilter: string;
+    recentActivityHeading: string;
+    recentEmpty: string;
+    tableChallenge: string;
+    tablePrimary: string;
+    tableScore: string;
+    tableAccuracy: string;
+    tableDate: string;
+    achievementsHeading: string;
+    unlockedLabel: string;
+    lockedLabel: string;
+    emptyStateTitle: string;
+    emptyStateBody: string;
+    emptyStateCta: string;
+    resetButton: string;
+    resetDialogTitle: string;
+    resetDialogBody: string;
+    resetDialogCancel: string;
+    resetDialogConfirm: string;
+    resetSuccessToast: string;
+  };
+  achievements: Record<AchievementId, { title: string; description: string }>;
+  footer: { brandLine: string; attribution: string; disclaimer: string; localOnlyNote: string };
+}
+
+export const dictionaries: Record<Locale, TranslationDictionary> = { en, tr };
+export { en, tr };

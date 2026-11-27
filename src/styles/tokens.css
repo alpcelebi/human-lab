@@ -1,0 +1,271 @@
+/**
+ * Human Lab — Precision Biometric & Cognitive Telemetry Design Tokens
+ * Uses native CSS `color-scheme` + `light-dark()` with @media fallbacks.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Typography Stacks */
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Raw Foundation Palette */
+  --hl-navy-950: #070b14;
+  --hl-navy-900: #0d1322;
+  --hl-navy-850: #101729;
+  --hl-navy-800: #131c31;
+  --hl-navy-700: #1b2742;
+  --hl-slate-50: #f6f8fc;
+  --hl-white: #ffffff;
+  --hl-slate-100: #eef2f9;
+  --hl-slate-200: #e2e8f4;
+
+  /* Text Tokens (>= 4.5:1 WCAG AA verified against canvas & surface) */
+  --text-primary-light: #0b1120;
+  --text-primary-dark: #f1f5f9;
+  --text-secondary-light: #3f4e63;
+  --text-secondary-dark: #a3b3c9;
+  --text-muted-light: #526175;
+  --text-muted-dark: #8496ae;
+
+  /* Surface Tokens */
+  --bg-canvas-light: var(--hl-slate-50);
+  --bg-canvas-dark: var(--hl-navy-950);
+  --bg-surface-light: var(--hl-white);
+  --bg-surface-dark: var(--hl-navy-900);
+  --bg-elevated-light: var(--hl-slate-100);
+  --bg-elevated-dark: var(--hl-navy-800);
+  --bg-interactive-light: var(--hl-slate-200);
+  --bg-interactive-dark: var(--hl-navy-700);
+
+  /* Border & Calibration Grid Tokens */
+  --border-subtle-light: #d6dfed;
+  --border-subtle-dark: #1e293b;
+  --border-strong-light: #8392a7;
+  --border-strong-dark: #3b4b66;
+
+  /* Brand & Focus Tokens */
+  --accent-primary-light: #0369a1;
+  --accent-primary-dark: #38bdf8;
+  --accent-primary-hover-light: #075985;
+  --accent-primary-hover-dark: #7dd3fc;
+  --accent-primary-ink-light: #ffffff;
+  --accent-primary-ink-dark: #070b14;
+  --focus-ring-light: #0284c7;
+  --focus-ring-dark: #38bdf8;
+
+  /* Semantic Status Tokens */
+  --status-success-light: #047857;
+  --status-success-dark: #34d399;
+  --status-warning-light: #b45309;
+  --status-warning-dark: #fbbf24;
+  --status-danger-light: #be123c;
+  --status-danger-dark: #fb7185;
+
+  /* 6 Challenge Discipline Raw Signals */
+  --signal-reaction: #10b981;
+  --signal-memory: #3b82f6;
+  --signal-aim: #f43f5e;
+  --signal-attention: #f59e0b;
+  --signal-math: #8b5cf6;
+  --signal-color: #14b8a6;
+
+  /* Challenge Text-Safe Accents (>= 4.5:1 on respective surface) */
+  --accent-reaction-text-light: #047857;
+  --accent-reaction-text-dark: #34d399;
+  --accent-memory-text-light: #1d4ed8;
+  --accent-memory-text-dark: #60a5fa;
+  --accent-aim-text-light: #be123c;
+  --accent-aim-text-dark: #fb7185;
+  --accent-attention-text-light: #b45309;
+  --accent-attention-text-dark: #fbbf24;
+  --accent-math-text-light: #6d28d9;
+  --accent-math-text-dark: #a78bfa;
+  --accent-color-text-light: #0f766e;
+  --accent-color-text-dark: #2dd4bf;
+
+  /* Resolved Dynamic Tokens via light-dark() */
+  --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+  --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+  --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
+  --bg-interactive: light-dark(var(--bg-interactive-light), var(--bg-interactive-dark));
+  --bg-glass: light-dark(rgba(255, 255, 255, 0.86), rgba(13, 19, 34, 0.86));
+
+  --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+  --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+  --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+  --text-inverse: light-dark(#f8fafc, #070b14);
+
+  --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+  --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+  --border-accent: light-dark(rgba(3, 105, 161, 0.35), rgba(56, 189, 248, 0.35));
+
+  --accent-primary: light-dark(var(--accent-primary-light), var(--accent-primary-dark));
+  --accent-primary-hover: light-dark(var(--accent-primary-hover-light), var(--accent-primary-hover-dark));
+  --accent-primary-ink: light-dark(var(--accent-primary-ink-light), var(--accent-primary-ink-dark));
+  --accent-cyan: light-dark(#0891b2, #22d3ee);
+  --focus-ring: light-dark(var(--focus-ring-light), var(--focus-ring-dark));
+
+  --status-success: light-dark(var(--status-success-light), var(--status-success-dark));
+  --status-success-bg: light-dark(rgba(4, 120, 87, 0.1), rgba(52, 211, 153, 0.14));
+  --status-warning: light-dark(var(--status-warning-light), var(--status-warning-dark));
+  --status-warning-bg: light-dark(rgba(180, 83, 9, 0.1), rgba(251, 191, 36, 0.14));
+  --status-danger: light-dark(var(--status-danger-light), var(--status-danger-dark));
+  --status-danger-bg: light-dark(rgba(190, 18, 60, 0.1), rgba(251, 113, 133, 0.14));
+  --status-danger-solid: light-dark(#be123c, #fb7185);
+  --status-danger-ink: light-dark(#ffffff, #070b14);
+
+  /* Challenge Semantic Tokens */
+  --accent-reaction: var(--signal-reaction);
+  --accent-reaction-text: light-dark(var(--accent-reaction-text-light), var(--accent-reaction-text-dark));
+  --accent-reaction-soft: light-dark(rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.15));
+  --accent-reaction-solid: light-dark(#047857, #10b981);
+  --accent-reaction-ink: light-dark(#ffffff, #070b14);
+
+  --accent-memory: var(--signal-memory);
+  --accent-memory-text: light-dark(var(--accent-memory-text-light), var(--accent-memory-text-dark));
+  --accent-memory-soft: light-dark(rgba(59, 130, 246, 0.1), rgba(59, 130, 246, 0.15));
+  --accent-memory-solid: light-dark(#1d4ed8, #60a5fa);
+  --accent-memory-ink: light-dark(#ffffff, #070b14);
+
+  --accent-aim: var(--signal-aim);
+  --accent-aim-text: light-dark(var(--accent-aim-text-light), var(--accent-aim-text-dark));
+  --accent-aim-soft: light-dark(rgba(244, 63, 94, 0.1), rgba(244, 63, 94, 0.15));
+  --accent-aim-solid: light-dark(#be123c, #fb7185);
+  --accent-aim-ink: light-dark(#ffffff, #070b14);
+
+  --accent-attention: var(--signal-attention);
+  --accent-attention-text: light-dark(var(--accent-attention-text-light), var(--accent-attention-text-dark));
+  --accent-attention-soft: light-dark(rgba(245, 158, 11, 0.12), rgba(245, 158, 11, 0.16));
+  --accent-attention-solid: light-dark(#b45309, #f59e0b);
+  --accent-attention-ink: light-dark(#ffffff, #070b14);
+
+  --accent-math: var(--signal-math);
+  --accent-math-text: light-dark(var(--accent-math-text-light), var(--accent-math-text-dark));
+  --accent-math-soft: light-dark(rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.15));
+  --accent-math-solid: light-dark(#6d28d9, #a78bfa);
+  --accent-math-ink: light-dark(#ffffff, #070b14);
+
+  --accent-color: var(--signal-color);
+  --accent-color-text: light-dark(var(--accent-color-text-light), var(--accent-color-text-dark));
+  --accent-color-soft: light-dark(rgba(20, 184, 166, 0.1), rgba(20, 184, 166, 0.15));
+  --accent-color-solid: light-dark(#0f766e, #14b8a6);
+  --accent-color-ink: light-dark(#ffffff, #070b14);
+
+  /* Calibration Grid & Scrollbar Tokens */
+  --grid-line: light-dark(rgba(15, 23, 42, 0.045), rgba(148, 163, 184, 0.06));
+  --grid-line-major: light-dark(rgba(15, 23, 42, 0.08), rgba(56, 189, 248, 0.08));
+  --scrollbar-track: light-dark(#e9eef6, #0b1120);
+  --scrollbar-thumb: light-dark(#94a3b8, #334155);
+
+  /* Radii & Precision Elevation */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --shadow-panel: light-dark(
+    0 1px 2px rgba(11, 17, 32, 0.05), 0 8px 24px -12px rgba(11, 17, 32, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 30px -16px rgba(0, 0, 0, 0.65)
+  );
+  --shadow-elevated: light-dark(
+    0 10px 30px -12px rgba(11, 17, 32, 0.14),
+    0 18px 40px -16px rgba(0, 0, 0, 0.8)
+  );
+
+  /* Meta color-scheme synchronization */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
+/* Fallback for browsers without CSS light-dark() support */
+@supports not (color: light-dark(white, black)) {
+  :root {
+    --bg-canvas: var(--bg-canvas-light);
+    --bg-surface: var(--bg-surface-light);
+    --bg-elevated: var(--bg-elevated-light);
+    --bg-interactive: var(--bg-interactive-light);
+    --bg-glass: rgba(255, 255, 255, 0.86);
+    --text-primary: var(--text-primary-light);
+    --text-secondary: var(--text-secondary-light);
+    --text-muted: var(--text-muted-light);
+    --text-inverse: #f8fafc;
+    --border-subtle: var(--border-subtle-light);
+    --border-strong: var(--border-strong-light);
+    --accent-primary: var(--accent-primary-light);
+    --accent-primary-hover: var(--accent-primary-hover-light);
+    --accent-primary-ink: var(--accent-primary-ink-light);
+    --focus-ring: var(--focus-ring-light);
+    --status-success: var(--status-success-light);
+    --status-warning: var(--status-warning-light);
+    --status-danger: var(--status-danger-light);
+    --accent-reaction-text: var(--accent-reaction-text-light);
+    --accent-memory-text: var(--accent-memory-text-light);
+    --accent-aim-text: var(--accent-aim-text-light);
+    --accent-attention-text: var(--accent-attention-text-light);
+    --accent-math-text: var(--accent-math-text-light);
+    --accent-color-text: var(--accent-color-text-light);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+      --bg-canvas: var(--bg-canvas-dark);
+      --bg-surface: var(--bg-surface-dark);
+      --bg-elevated: var(--bg-elevated-dark);
+      --bg-interactive: var(--bg-interactive-dark);
+      --bg-glass: rgba(13, 19, 34, 0.86);
+      --text-primary: var(--text-primary-dark);
+      --text-secondary: var(--text-secondary-dark);
+      --text-muted: var(--text-muted-dark);
+      --text-inverse: #070b14;
+      --border-subtle: var(--border-subtle-dark);
+      --border-strong: var(--border-strong-dark);
+      --accent-primary: var(--accent-primary-dark);
+      --accent-primary-hover: var(--accent-primary-hover-dark);
+      --accent-primary-ink: var(--accent-primary-ink-dark);
+      --focus-ring: var(--focus-ring-dark);
+      --status-success: var(--status-success-dark);
+      --status-warning: var(--status-warning-dark);
+      --status-danger: var(--status-danger-dark);
+      --accent-reaction-text: var(--accent-reaction-text-dark);
+      --accent-memory-text: var(--accent-memory-text-dark);
+      --accent-aim-text: var(--accent-aim-text-dark);
+      --accent-attention-text: var(--accent-attention-text-dark);
+      --accent-math-text: var(--accent-math-text-dark);
+      --accent-color-text: var(--accent-color-text-dark);
+    }
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    --bg-canvas: var(--bg-canvas-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --bg-elevated: var(--bg-elevated-dark);
+    --bg-interactive: var(--bg-interactive-dark);
+    --bg-glass: rgba(13, 19, 34, 0.86);
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --text-muted: var(--text-muted-dark);
+    --text-inverse: #070b14;
+    --border-subtle: var(--border-subtle-dark);
+    --border-strong: var(--border-strong-dark);
+    --accent-primary: var(--accent-primary-dark);
+    --accent-primary-hover: var(--accent-primary-hover-dark);
+    --accent-primary-ink: var(--accent-primary-ink-dark);
+    --focus-ring: var(--focus-ring-dark);
+    --status-success: var(--status-success-dark);
+    --status-warning: var(--status-warning-dark);
+    --status-danger: var(--status-danger-dark);
+    --accent-reaction-text: var(--accent-reaction-text-dark);
+    --accent-memory-text: var(--accent-memory-text-dark);
+    --accent-aim-text: var(--accent-aim-text-dark);
+    --accent-attention-text: var(--accent-attention-text-dark);
+    --accent-math-text: var(--accent-math-text-dark);
+    --accent-color-text: var(--accent-color-text-dark);
+  }
+}
