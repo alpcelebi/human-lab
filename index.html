@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var s = localStorage.getItem('human_lab_color_scheme');
+        if (s === 'light' || s === 'dark' || s === 'light dark') {
+          document.querySelector('meta[name="color-scheme"]').content = s;
+        }
+      } catch (e) {}
+    </script>
+    <title>Human Lab — Cognitive &amp; Reflex Telemetry | Agents Lab</title>
+    <meta
+      name="description"
+      content="Test your reaction speed, visual memory, aim precision, attention, mental math, and color discrimination in Human Lab by Alperen.codes."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Human Lab — Cognitive &amp; Reflex Telemetry" />
+    <meta
+      property="og:description"
+      content="Interactive 6-discipline cognitive &amp; reflex benchmark laboratory. Entertainment &amp; self-tracking benchmark — Agents Lab by Alperen.codes."
+    />
+    <meta property="og:image" content="./assets/og-preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Human Lab — Cognitive &amp; Reflex Telemetry" />
+    <meta
+      name="twitter:description"
+      content="Six interactive reflex, memory, aim, attention, math, and color challenges."
+    />
+    <meta name="twitter:image" content="./assets/og-preview.png" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/human-lab/assets/index-tMCMHCcY.js"></script>
+    <link rel="stylesheet" crossorigin href="/human-lab/assets/index-B6QBj-Fc.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
